@@ -55,7 +55,7 @@
   },
   "peerDependencies": {
     "@hotwired/stimulus": "^3.0.0",
-    "@agence-adeliom/easy-media-manager": "^0.2.0"
+    "@agence-adeliom/easy-media-manager": "^0.2.0 || ^0.3.0"
   },
   "peerDependenciesMeta": {
     "@agence-adeliom/easy-media-manager": {

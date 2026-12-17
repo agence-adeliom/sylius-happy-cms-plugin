@@ -1,5 +1,13 @@
 # Upgrade
 
+## 2.3.7
+
+### easy-media-manager 0.3 accepted
+
+The optional peer dependency on `@agence-adeliom/easy-media-manager` is now `^0.2.0 || ^0.3.0`. With `^0.2.0` alone,
+Symfony Flex rewrote the `^0.3.0` of a project back to `^0.2.0` on every `composer update`, which reinstalled 0.2 and
+lost the live light/dark switch of the manager (`setTheme()`, 0.3+). Nothing to do: keep `^0.3.0` in `package.json`.
+
 ## 2.3.5
 
 ### New option: easy-media-manager for the media manager and the media field (opt-in)

@@ -171,7 +171,7 @@ Vue application is removed.
 1. Install the library (and React, its peer dependency) in the project that builds the Sylius admin assets:
 
    ```bash
-   npm install @agence-adeliom/easy-media-manager@^0.2.0 react react-dom
+   npm install @agence-adeliom/easy-media-manager@^0.3.0 react react-dom
    ```
 
 2. Enable the two Stimulus controllers of the plugin in the `controllers.json` read by the admin build (they are
