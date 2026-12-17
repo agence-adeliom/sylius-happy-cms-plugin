@@ -43,30 +43,32 @@
                 {{ ux_icon('tabler:external-link', {class: 'icon'}) }}
             </a>
 
-            {# Locale selector dropdown #}
             {% from '@SyliusShop/shared/macro/locales.html.twig' import locale %}
-            <div class="dropdown">
-                <button class="btn btn-sm btn-outline-secondary dropdown-toggle"
-                        type="button"
-                        id="localeDropdown"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                        data-current-locale="{{ locale(currentLocale) }}">
-                    {{ ux_icon('tabler:world', {class: 'icon'}) }}
-                    {{ locale(currentLocale) }}
-                </button>
-                <ul class="dropdown-menu" aria-labelledby="localeDropdown">
-                    {% for availableLocale in availableLocales %}
-                        <li>
-                            <a class="dropdown-item{% if availableLocale == currentLocale %} active{% endif %}"
-                               href="#"
-                               data-locale="{{ availableLocale }}">
-                                {{ locale(availableLocale) }}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
+            {# Locale selector dropdown: with a single locale there is nothing to switch to #}
+            {% if availableLocales|length > 1 %}
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                            type="button"
+                            id="localeDropdown"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            data-current-locale="{{ locale(currentLocale) }}">
+                        {{ ux_icon('tabler:world', {class: 'icon'}) }}
+                        {{ locale(currentLocale) }}
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="localeDropdown">
+                        {% for availableLocale in availableLocales %}
+                            <li>
+                                <a class="dropdown-item{% if availableLocale == currentLocale %} active{% endif %}"
+                                   href="#"
+                                   data-locale="{{ availableLocale }}">
+                                    {{ locale(availableLocale) }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
 
             <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#publishModal">
                 {{ ux_icon('tabler:check', {class: 'icon'}) }}
